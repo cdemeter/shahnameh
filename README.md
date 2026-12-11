@@ -10,22 +10,43 @@ Shahnameh is an experimental systems and AI integration lab designed to connect 
 
 Shahnameh provides a uniform interface for polyglot services to interact with local open-weights models (running via Ollama / GGUF on Apple Silicon Metal acceleration) without vendor lock-in.
 
-                  ┌─────────────────────────────────────────┐
-                  │           LOCAL INFERENCE ENGINE        │
-                  │             (Ollama / Metal GPU)        │
-                  │             Model: qwen3:32b            │
-                  └────────────────────┬────────────────────┘
-                                       │ OpenAI-compatible REST / SSE
-                                       │ (http://localhost:11434/v1)
-        ┌──────────────┬───────────────┼───────────────┬──────────────┐
-        ▼              ▼               ▼               ▼              ▼
-   TypeScript        Python            Go             Java           C#
-   (Verified)     (Preliminary)  (Preliminary)   (Preliminary)  (Preliminary)
-        │              │               │               │              │
-        ▼              ▼               ▼               ▼              ▼
-      Rust           Ruby       MATLAB / Octave     [Planned]      [Planned]
-  (Preliminary)  (Preliminary)   (Preliminary)      RAG / Vector   MCP Server
+```mermaid
+flowchart TD
+    subgraph Engine ["Local Inference Engine"]
+        LLM["Ollama / Apple Silicon Metal<br/><b>Model: qwen3:32b</b>"]
+    end
 
+    API["OpenAI-Compatible REST / SSE Gateway<br/><code>http://localhost:11434/v1</code>"]
+    Engine --> API
+
+    subgraph Polyglot ["Polyglot Client Matrix"]
+        TS["TypeScript<br/><i>(Verified)</i>"]
+        PY["Python"]
+        GO["Go"]
+        JAVA["Java"]
+        CS["C#"]
+        RS["Rust"]
+        RB["Ruby"]
+        MAT["MATLAB / Octave"]
+    end
+
+    API --> TS
+    API --> PY
+    API --> GO
+    API --> JAVA
+    API --> CS
+    API --> RS
+    API --> RB
+    API --> MAT
+
+    subgraph Future ["Planned Extensions"]
+        RAG["Vector DB & RAG"]
+        MCP["MCP Server"]
+    end
+
+    API -.-> RAG
+    API -.-> MCP
+    
 | Language | Client File | Protocol / Runtime | Status |
 | :--- | :--- | :--- | :--- |
 | **TypeScript** | `clients/client.ts` | Fetch / Node.js 22+ / Streaming | 🟡 **Functional Prototype** (Live Stream Tested; Hardening: Phase 2) |
