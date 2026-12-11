@@ -46,7 +46,8 @@ flowchart TD
 
     API -.-> RAG
     API -.-> MCP
-    
+    ```
+
 | Language | Client File | Protocol / Runtime | Status |
 | :--- | :--- | :--- | :--- |
 | **TypeScript** | `clients/client.ts` | Fetch / Node.js 22+ / Streaming | 🟡 **Functional Prototype** (Live Stream Tested; Hardening: Phase 2) |
