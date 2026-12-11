@@ -20,7 +20,7 @@ flowchart TD
     Engine --> API
 
     subgraph Polyglot ["Polyglot Client Matrix"]
-        TS["TypeScript<br/><i>(Verified)</i>"]
+        TS["TypeScript<br/><i>(Functional Prototype)</i>"]
         PY["Python"]
         GO["Go"]
         JAVA["Java"]
@@ -46,7 +46,11 @@ flowchart TD
 
     API -.-> RAG
     API -.-> MCP
-    ```
+```
+
+---
+
+## 🚀 Client Matrix Status (Phase 1 Baseline)
 
 | Language | Client File | Protocol / Runtime | Status |
 | :--- | :--- | :--- | :--- |
@@ -59,7 +63,9 @@ flowchart TD
 | **Rust** | `clients/client.rs` | Rust 2021 / `reqwest` | ⏳ Preliminary Baseline (Hardening: Phase 2) |
 | **MATLAB / Octave** | `clients/client.m` | MATLAB / GNU Octave `webwrite` | ⏳ Preliminary Baseline (Hardening: Phase 2) |
 
-## 🛠️ Quickstart (TypeScript Verified Client)
+---
+
+## 🛠️ Quickstart (TypeScript Prototype Client)
 
 ### Prerequisites
 1. Install and start [Ollama](https://ollama.com):
@@ -67,3 +73,17 @@ flowchart TD
    brew install ollama
    ollama pull qwen3:32b
    ollama serve
+   ```
+
+2. Run the streaming TypeScript client:
+   ```bash
+   npx tsx clients/client.ts "Explain software architecture in one sentence."
+   ```
+
+---
+
+## 🗺️ Roadmap & Extensions
+- **Phase 2 (Milestones 19–23):** Rigorous hardening, contract testing, and CI verification of the original 8 clients.
+- **Phase 3 (Milestone 24 A–F):** 10 additional language clients (Swift, Kotlin, C++, Zig, R, Mojo, Elixir, Haskell, PHP, Lobster).
+- **Phase 4 (Milestones 25–28):** Mainframe & legacy integration with Thread 18.
+- **Phase 5 (Milestones 29–32):** Knowledge extensions: Document Ingestion, Vector DB (Postgres/Qdrant), RAG, and MCP Server.
